@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Practice Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .carousel-slide {
+            transition: transform 0.5s ease-in-out;
+        }
+        .task-completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <header class="bg-blue-600 text-white py-6 shadow-lg">
+        <h1 class="text-3xl font-bold text-center">JavaScript Practice Project</h1>
+        <p class="text-center mt-2 text-blue-100">Interactive Components Collection</p>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <nav class="flex flex-wrap justify-center gap-2 mb-8">
+            <a href="#carousel" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">Carousel</a>
+            <a href="#calculator" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition">Calculator</a>
+            <a href="#clock" class="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600 transition">Clock</a>
+            <a href="#converter" class="bg-orange-500 text-white px-4 py-2 rounded hover:bg-orange-600 transition">Converter</a>
+            <a href="#password" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition">Password</a>
+            <a href="#todo" class="bg-teal-500 text-white px-4 py-2 rounded hover:bg-teal-600 transition">To-Do</a>
+        </nav>
+
+        <!-- Carousel Section -->
+        <section id="carousel" class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Responsive Carousel</h2>
+            <div class="relative max-w-3xl mx-auto overflow-hidden rounded-lg" id="carouselContainer">
+                <div class="flex carousel-slide" id="carouselTrack">
+                    <div class="min-w-full h-64 md:h-80 bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <h3 class="text-3xl font-bold">Slide 1</h3>
+                            <p class="mt-2">Welcome to the Carousel</p>
+                        </div>
+                    </div>
+                    <div class="min-w-full h-64 md:h-80 bg-gradient-to-r from-green-400 to-green-600 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <h3 class="text-3xl font-bold">Slide 2</h3>
+                            <p class="mt-2">Smooth Transitions</p>
+                        </div>
+                    </div>
+                    <div class="min-w-full h-64 md:h-80 bg-gradient-to-r from-purple-400 to-purple-600 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <h3 class="text-3xl font-bold">Slide 3</h3>
+                            <p class="mt-2">Auto-Slide Feature</p>
+                        </div>
+                    </div>
+                    <div class="min-w-full h-64 md:h-80 bg-gradient-to-r from-orange-400 to-orange-600 flex items-center justify-center">
+                        <div class="text-center text-white">
+                            <h3 class="text-3xl font-bold">Slide 4</h3>
+                            <p class="mt-2">Fully Responsive</p>
+                        </div>
+                    </div>
+                </div>
+                <button id="prevBtn" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                <button id="nextBtn" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+                <div class="flex justify-center gap-2 mt-4" id="carouselDots"></div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section id="calculator" class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Calculator</h2>
+            <div class="max-w-xs mx-auto bg-gray-800 rounded-xl p-4 shadow-xl">
+                <input type="text" id="calcDisplay" class="w-full bg-gray-700 text-white text-right text-2xl p-4 rounded-lg mb-4 font-mono" value="0" readonly>
+                <div class="grid grid-cols-4 gap-2">
+                    <button class="calc-btn bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="clear">C</button>
+                    <button class="calc-btn bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="backspace">⌫</button>
+                    <button class="calc-btn bg-gray-600 hover:bg-gray-500 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="percent">%</button>
+                    <button class="calc-btn bg-orange-500 hover:bg-orange-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="operator" data-value="/">÷</button>
+                    
+                    <button class="calc-btn bg-gray-500 hover:bg-gray-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="number" data-value="7">7</button>
+                    <button class="calc-btn bg-gray-500 hover:bg-gray-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="number" data-value="8">8</button>
+                    <button class="calc-btn bg-gray-500 hover:bg-gray-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="number" data-value="9">9</button>
+                    <button class="calc-btn bg-orange-500 hover:bg-orange-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="operator" data-value="*">×</button>
+                    
+                    <button class="calc-btn bg-gray-500 hover:bg-gray-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="number" data-value="4">4</button>
+                    <button class="calc-btn bg-gray-500 hover:bg-gray-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="number" data-value="5">5</button>
+                    <button class="calc-btn bg-gray-500 hover:bg-gray-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="number" data-value="6">6</button>
+                    <button class="calc-btn bg-orange-500 hover:bg-orange-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="operator" data-value="-">−</button>
+                    
+                    <button class="calc-btn bg-gray-500 hover:bg-gray-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="number" data-value="1">1</button>
+                    <button class="calc-btn bg-gray-500 hover:bg-gray-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="number" data-value="2">2</button>
+                    <button class="calc-btn bg-gray-500 hover:bg-gray-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="number" data-value="3">3</button>
+                    <button class="calc-btn bg-orange-500 hover:bg-orange-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="operator" data-value="+">+</button>
+                    
+                    <button class="calc-btn bg-gray-500 hover:bg-gray-400 text-white p-4 rounded-lg text-xl font-semibold transition col-span-2" data-action="number" data-value="0">0</button>
+                    <button class="calc-btn bg-gray-500 hover:bg-gray-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="decimal">.</button>
+                    <button class="calc-btn bg-green-500 hover:bg-green-400 text-white p-4 rounded-lg text-xl font-semibold transition" data-action="equals">=</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Digital Clock Section -->
+        <section id="clock" class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Digital Clock</h2>
+            <div class="flex justify-center">
+                <div class="bg-gray-900 px-8 py-6 rounded-xl shadow-xl">
+                    <div class="flex items-center gap-2">
+                        <div class="text-center">
+                            <span id="hours" class="text-5xl md:text-6xl font-mono font-bold text-green-400">00</span>
+                            <p class="text-gray-400 text-sm mt-1">Hours</p>
+                        </div>
+                        <span class="text-5xl md:text-6xl font-mono font-bold text-green-400 animate-pulse">:</span>
+                        <div class="text-center">
+                            <span id="minutes" class="text-5xl md:text-6xl font-mono font-bold text-green-400">00</span>
+                            <p class="text-gray-400 text-sm mt-1">Minutes</p>
+                        </div>
+                        <span class="text-5xl md:text-6xl font-mono font-bold text-green-400 animate-pulse">:</span>
+                        <div class="text-center">
+                            <span id="seconds" class="text-5xl md:text-6xl font-mono font-bold text-green-400">00</span>
+                            <p class="text-gray-400 text-sm mt-1">Seconds</p>
+                        </div>
+                        <div class="ml-4">
+                            <span id="ampm" class="text-3xl md:text-4xl font-mono font-bold text-yellow-400">AM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Temperature Converter Section -->
+        <section id="converter" class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Temperature Converter</h2>
+            <div class="max-w-md mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <label class="block text-blue-700 font-semibold mb-2">Celsius (°C)</label>
+                        <input type="number" id="celsius" class="w-full p-3 border-2 border-blue-300 rounded-lg focus:outline-none focus:border-blue-500 text-lg" placeholder="Enter Celsius">
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-lg">
+                        <label class="block text-orange-700 font-semibold mb-2">Fahrenheit (°F)</label>
+                        <input type="number" id="fahrenheit" class="w-full p-3 border-2 border-orange-300 rounded-lg focus:outline-none focus:border-orange-500 text-lg" placeholder="Enter Fahrenheit">
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <p class="text-gray-600">Enter a value in either field for instant conversion</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Password Generator Section -->
+        <section id="password" class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Random Password Generator</h2>
+            <div class="max-w-md mx-auto">
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-semibold mb-2">Password Length</label>
+                    <input type="number" id="passwordLength" class="w-full p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" value="12" min="4" max="50">
+                </div>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="includeUppercase" class="w-5 h-5 text-blue-500" checked>
+                        <span class="text-gray-700">Uppercase (A-Z)</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="includeLowercase" class="w-5 h-5 text-blue-500" checked>
+                        <span class="text-gray-700">Lowercase (a-z)</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="includeNumbers" class="w-5 h-5 text-blue-500" checked>
+                        <span class="text-gray-700">Numbers (0-9)</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="includeSpecial" class="w-5 h-5 text-blue-500" checked>
+                        <span class="text-gray-700">Special (!@#$%)</span>
+                    </label>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 font-semibold mb-2">Generated Password</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="generatedPassword" class="flex-1 p-3 border-2 border-gray-300 rounded-lg bg-gray-50 font-mono text-lg" readonly placeholder="Click Generate">
+                        <button id="copyPassword" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button id="generatePassword" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-semibold text-lg transition">Generate Password</button>
+            </div>
+        </section>
+
+        <!-- To-Do List Section -->
+        <section id="todo" class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">To-Do List</h2>
+            <div class="max-w-lg mx-auto">
+                <div class="flex gap-2 mb-6">
+                    <input type="text" id="todoInput" class="flex-1 p-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-teal-500" placeholder="Enter a new task...">
+                    <button id="addTodo" class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-3 rounded-lg font-semibold transition">Add</button>
+                </div>
+                <ul id="todoList" class="space-y-3"></ul>
+                <div id="todoEmpty" class="text-center text-gray-500 py-8">
+                    <p>No tasks yet. Add one above!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-6 mt-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2026 JavaScript Practice Project</p>
+            <p class="text-gray-400 mt-1">Built with HTML, Tailwind CSS & Vanilla JavaScript</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
